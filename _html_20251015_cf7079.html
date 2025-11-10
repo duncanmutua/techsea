@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECHSEA COMPUTERS | quality in every device</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0066cc',
+                        secondary: '#003366',
+                        accent: '#00ccff',
+                        'techsea-blue': '#1a3c6e',
+                        'techsea-light': '#4a7bc8',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.7s ease-in-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-gradient {
+                @apply bg-gradient-to-r from-techsea-blue to-techsea-light bg-clip-text text-transparent;
+            }
+            .bg-gradient {
+                @apply bg-gradient-to-br from-techsea-blue via-secondary to-techsea-light;
+            }
+            .card-hover {
+                @apply transition-all duration-500 transform hover:-translate-y-3 hover:shadow-2xl;
+            }
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1a3c6e;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4a7bc8;
+        }
+        
+        /* Background pattern */
+        .bg-pattern {
+            background-color: #f8fafc;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231a3c6e' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="font-sans bg-pattern text-gray-800">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-md">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center space-x-4">
+                    <div class="flex flex-col leading-tight">
+                        <h1 class="text-2xl font-black text-techsea-blue tracking-tight">TECHSEA</h1>
+                        <h2 class="text-lg font-bold text-techsea-light">COMPUTERS</h2>
+                    </div>
+                    <div class="h-10 w-px bg-gray-300"></div>
+                    <p class="text-sm text-gray-600 font-medium">quality in every device</p>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="hidden lg:flex space-x-10">
+                    <a href="#" class="text-gray-700 hover:text-techsea-blue font-semibold transition-all duration-300 border-b-2 border-transparent hover:border-techsea-blue py-1">Home</a>
+                    <a href="#" class="text-gray-700 hover:text-techsea-blue font-semibold transition-all duration-300 border-b-2 border-transparent hover:border-techsea-blue py-1">Laptops</a>
+                    <a href="#" class="text-gray-700 hover:text-techsea-blue font-semibold transition-all duration-300 border-b-2 border-transparent hover:border-techsea-blue py-1">Desktops</a>
+                    <a href="#" class="text-gray-700 hover:text-techsea-blue font-semibold transition-all duration-300 border-b-2 border-transparent hover:border-techsea-blue py-1">Accessories</a>
+                    <a href="#" class="text-gray-700 hover:text-techsea-blue font-semibold transition-all duration-300 border-b-2 border-transparent hover:border-techsea-blue py-1">Services</a>
+                </nav>
+
+                <!-- Contact Info & Actions -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <div class="flex flex-col text-right text-sm">
+                        <a href="tel:+254757236138" class="text-gray-700 hover:text-techsea-blue transition-colors font-medium">+254 757 236138</a>
+                        <a href="mailto:techseacomputers@gmail.com" class="text-gray-700 hover:text-techsea-blue transition-colors text-xs">techseacomputers@gmail.com</a>
+                    </div>
+                    <div class="flex space-x-4">
+                        <button class="text-gray-700 hover:text-techsea-blue transition-colors relative">
+                            <i class="fas fa-search text-lg"></i>
+                        </button>
+                        <button class="text-gray-700 hover:text-techsea-blue transition-colors relative">
+                            <i class="fas fa-shopping-cart text-lg"></i>
+                            <span class="absolute -top-2 -right-2 bg-techsea-blue text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">3</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="lg:hidden text-gray-700 bg-gray-100 p-2 rounded-lg">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient min-h-[95vh] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-black/10"></div>
+        
+        <!-- Animated background elements -->
+        <div class="absolute top-10 left-10 w-32 h-32 rounded-full bg-white/5 animate-float"></div>
+        <div class="absolute top-1/3 right-20 w-24 h-24 rounded-full bg-white/10 animate-float" style="animation-delay: 2s;"></div>
+        <div class="absolute bottom-1/4 left-1/4 w-20 h-20 rounded-full bg-white/5 animate-float" style="animation-delay: 4s;"></div>
+        <div class="absolute top-1/2 left-1/2 w-16 h-16 rounded-full bg-white/10 animate-pulse-slow"></div>
+        
+        <div class="container mx-auto px-4 py-16 relative z-10">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="text-white animate-slide-up">
+                    <div class="inline-block bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-medium mb-6">
+                        <span class="mr-2">⭐</span> Trusted since 2020
+                    </div>
+                    <h1 class="text-5xl md:text-6xl font-black mb-6 leading-tight">Premium Tech <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-accent">Made Accessible</span></h1>
+                    <p class="text-xl mb-8 opacity-95 leading-relaxed">Your one-stop destination for quality laptops, desktops, and accessories. We test every device and offer custom configurations to match your needs.</p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#" class="bg-white text-techsea-blue px-8 py-4 rounded-xl font-bold hover:bg-gray-100 transition-all duration-300 transform hover:-translate-y-1 shadow-2xl flex items-center justify-center">
+                            <i class="fas fa-laptop-code mr-3"></i> Shop Laptops
+                        </a>
+                        <a href="#" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-xl font-bold hover:bg-white/10 transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center">
+                            <i class="fas fa-cogs mr-3"></i> Custom Build
+                        </a>
+                    </div>
+                    
+                    <div class="mt-12 grid grid-cols-3 gap-6 text-center">
+                        <div>
+                            <div class="text-3xl font-black">3,500+</div>
+                            <div class="text-sm opacity-80">Happy Customers</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-black">98%</div>
+                            <div class="text-sm opacity-80">Satisfaction Rate</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-black">12+</div>
+                            <div class="text-sm opacity-80">Brand Partners</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative animate-float">
+                    <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8 shadow-2xl border border-white/20">
+                        <div class="bg-white rounded-xl p-6 shadow-lg">
+                            <div class="flex justify-between items-start mb-6">
+                                <div>
+                                    <h3 class="font-bold text-techsea-blue text-lg">Custom Laptop Builder</h3>
+                                    <p class="text-gray-600 text-sm">Configure your perfect machine</p>
+                                </div>
+                                <span class="bg-techsea-blue text-white text-xs font-bold px-3 py-1 rounded-full">NEW</span>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Processor</label>
+                                    <select class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-techsea-blue focus:border-transparent">
+                                        <option>Intel Core i5</option>
+                                        <option>Intel Core i7</option>
+                                        <option>Intel Core i9</option>
+                                        <option>AMD Ryzen 5</option>
+                                        <option>AMD Ryzen 7</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">RAM</label>
+                                    <select class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-techsea-blue focus:border-transparent">
+                                        <option>8GB DDR4</option>
+                                        <option>16GB DDR4</option>
+                                        <option>32GB DDR4</option>
+                                        <option>16GB DDR5</option>
+                                        <option>32GB DDR5</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Storage</label>
+                                    <select class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-techsea-blue focus:border-transparent">
+                                        <option>256GB SSD</option>
+                                        <option>512GB SSD</option>
+                                        <option>1TB SSD</option>
+                                        <option>1TB SSD + 1TB HDD</option>
+                                        <option>2TB SSD</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="pt-4 border-t border-gray-200">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-gray-600">Estimated Price:</span>
+                                        <span class="text-xl font-bold text-techsea-blue">KES 124,999</span>
+                                    </div>
+                                    <button class="w-full bg-techsea-blue text-white py-3 rounded-lg font-bold hover:bg-techsea-light transition-colors">
+                                        Build Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <div class="text-white text-center">
+                <p class="text-sm mb-2">Scroll to explore</p>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-8">
+                <h3 class="text-gray-500 text-sm font-semibold uppercase tracking-wider">Trusted by Top Brands</h3>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 items-center opacity-60">
+                <div class="flex justify-center">
+                    <i class="fab fa-windows text-4xl text-blue-500"></i>
+                </div>
+                <div class="flex justify-center">
+                    <i class="fab fa-apple text-4xl text-gray-800"></i>
+                </div>
+                <div class="flex justify-center">
+                    <i class="fas fa-microchip text-4xl text-purple-500"></i>
+                </div>
+                <div class="flex justify-center">
+                    <i class="fab fa-nvidia text-4xl text-green-600"></i>
+                </div>
+                <div class="flex justify-center">
+                    <i class="fab fa-amd text-4xl text-red-500"></i>
+                </div>
+                <div class="flex justify-center">
+                    <i class="fab fa-linux text-4xl text-yellow-500"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 animate-fade-in">
+                <h2 class="text-3xl md:text-4xl font-black text-gray-800 mb-4">Our Product Categories</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">Discover our wide range of premium electronics, carefully selected and tested for quality</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Laptops -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-xl card-hover animate-slide-up group">
+                    <div class="h-64 bg-gradient-to-br from-techsea-blue to-techsea-light flex items-center justify-center relative overflow-hidden">
+                        <i class="fas fa-laptop text-white text-7xl z-10 group-hover:scale-110 transition-transform duration-500"></i>
+                        <div class="absolute inset-0 bg-black/10"></div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Laptops</h3>
+                        <p class="text-gray-600 mb-6">From ultrabooks to gaming laptops, find the perfect portable computer for work, study, or play.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-techsea-blue font-bold">Starting at KES 45,999</span>
+                            <a href="#" class="bg-techsea-blue text-white px-6 py-2 rounded-lg font-semibold hover:bg-techsea-light transition-colors flex items-center">
+                                Explore <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desktops -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-xl card-hover animate-slide-up group" style="animation-delay: 0.2s;">
+                    <div class="h-64 bg-gradient-to-br from-techsea-light to-accent flex items-center justify-center relative overflow-hidden">
+                        <i class="fas fa-desktop text-white text-7xl z-10 group-hover:scale-110 transition-transform duration-500"></i>
+                        <div class="absolute inset-0 bg-black/10"></div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Desktops</h3>
+                        <p class="text-gray-600 mb-6">Powerful desktop computers for gaming, creative work, or business. Custom builds available.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-techsea-blue font-bold">Starting at KES 62,999</span>
+                            <a href="#" class="bg-techsea-blue text-white px-6 py-2 rounded-lg font-semibold hover:bg-techsea-light transition-colors flex items-center">
+                                Explore <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accessories -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-xl card-hover animate-slup-up group" style="animation-delay: 0.4s;">
+                    <div class="h-64 bg-gradient-to-br from-accent to-techsea-blue flex items-center justify-center relative overflow-hidden">
+                        <i class="fas fa-headphones text-white text-7xl z-10 group-hover:scale-110 transition-transform duration-500"></i>
+                        <div class="absolute inset-0 bg-black/10"></div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Accessories</h3>
+                        <p class="text-gray-600 mb-6">Complete your setup with our selection of keyboards, mice, monitors, and other essentials.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-techsea-blue font-bold">Starting at KES 1,999</span>
+                            <a href="#" class="bg-techsea-blue text-white px-6 py-2 rounded-lg font-semibold hover:bg-techsea-light transition-colors flex items-center">
+                                Explore <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 animate-fade-in">
+                <h2 class="text-3xl md:text-4xl font-black text-gray-800 mb-4">Featured Products</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">Check out our most popular laptops, desktops, and accessories</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product 1 -->
+                <div class="bg-gray-50 rounded-2xl overflow-hidden shadow-lg card-hover animate-slide-up">
+                    <div class="h-48 bg-gradient-to-br from-techsea-blue to-techsea-light flex items-center justify-center">
+                        <div class="text-white text-center p-4">
+                            <i class="fas fa-laptop text-5xl mb-2"></i>
+                            <p class="font-bold">HP EliteBook</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-800">HP EliteBook 840 G9</h3>
+                            <span class="bg-green-100 text-green-800 text-xs font-bold px-2 py-1 rounded">In Stock</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Business laptop with Intel i7, 16GB RAM, 512GB SSD</p>
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-2">(42 reviews)</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-techsea-blue">KES 149,999</span>
+                            <button class="bg-techsea-blue text-white p-3 rounded-full hover:bg-techsea-light transition-colors">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="bg-gray-50 rounded-2xl overflow-hidden shadow-lg card-hover animate-slide-up" style="animation-delay: 0.1s;">
+                    <div class="h-48 bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center">
+                        <div class="text-white text-center p-4">
+                            <i class="fas fa-desktop text-5xl mb-2"></i>
+                            <p class="font-bold">Gaming Desktop</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-800">NVIDIA RTX Gaming PC</h3>
+                            <span class="bg-green-100 text-green-800 text-xs font-bold px-2 py-1 rounded">In Stock</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Intel i9, RTX 4070, 32GB RAM, 1TB SSD + 2TB HDD</p>
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-2">(67 reviews)</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-techsea-blue">KES 289,999</span>
+                            <button class="bg-techsea-blue text-white p-3 rounded-full hover:bg-techsea-light transition-colors">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="bg-gray-50 rounded-2xl overflow-hidden shadow-lg card-hover animate-slide-up" style="animation-delay: 0.2s;">
+                    <div class="h-48 bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
+                        <div class="text-white text-center p-4">
+                            <i class="fas fa-laptop text-5xl mb-2"></i>
+                            <p class="font-bold">Apple MacBook</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-800">MacBook Pro 14"</h3>
+                            <span class="bg-yellow-100 text-yellow-800 text-xs font-bold px-2 py-1 rounded">Limited Stock</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">M2 Pro chip, 16GB RAM, 512GB SSD, 14-inch Liquid Retina XDR</p>
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-2">(38 reviews)</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-techsea-blue">KES 249,999</span>
+                            <button class="bg-techsea-blue text-white p-3 rounded-full hover:bg-techsea-light transition-colors">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="bg-gray-50 rounded-2xl overflow-hidden shadow-lg card-hover animate-slide-up" style="animation-delay: 0.3s;">
+                    <div class="h-48 bg-gradient-to-br from-green-500 to-teal-500 flex items-center justify-center">
+                        <div class="text-white text-center p-4">
+                            <i class="fas fa-headphones text-5xl mb-2"></i>
+                            <p class="font-bold">Audio</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-800">Sony WH-1000XM5</h3>
+                            <span class="bg-green-100 text-green-800 text-xs font-bold px-2 py-1 rounded">In Stock</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Industry-leading noise canceling wireless headphones</p>
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-2">(124 reviews)</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-techsea-blue">KES 24,999</span>
+                            <button class="bg-techsea-blue text-white p-3 rounded-full hover:bg-techsea-light transition-colors">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="#" class="inline-flex items-center text-techsea-blue font-bold text-lg hover:text-techsea-light transition-colors">
+                    View All Products <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-16 bg-gradient text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 animate-fade-in">
+                <h2 class="text-3xl md:text-4xl font-black mb-4">Our Services</h2>
+                <p class="text-xl opacity-90 max-w-2xl mx-auto">Beyond selling devices, we offer comprehensive services to enhance your tech experience</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 hover:bg-white/15 transition-all duration-300 animate-slide-up">
+                    <div class="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-cogs text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Custom Builds</h3>
+                    <p class="opacity-90 mb-6">We assemble computers tailored to your specific needs, budget, and preferences.</p>
+                    <a href="#" class="text-white font-semibold flex items-center">
+                        Learn More <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 hover:bg-white/15 transition-all duration-300 animate-slide-up" style="animation-delay: 0.1s;">
+                    <div class="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-vial text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Rigorous Testing</h3>
+                    <p class="opacity-90 mb-6">Every device undergoes comprehensive testing to ensure optimal performance and reliability.</p>
+                    <a href="#" class="text-white font-semibold flex items-center">
+                        Learn More <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 hover:bg-white/15 transition-all duration-300 animate-slide-up" style="animation-delay: 0.2s;">
+                    <div class="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-tools text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Repair & Maintenance</h3>
+                    <p class="opacity-90 mb-6">Expert repair services for all your devices, with genuine parts and skilled technicians.</p>
+                    <a href="#" class="text-white font-semibold flex items-center">
+                        Learn More <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 hover:bg-white/15 transition-all duration-300 animate-slide-up" style="animation-delay: 0.3s;">
+                    <div class="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-shield-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Warranty & Support</h3>
+                    <p class="opacity-90 mb-6">Comprehensive warranty packages and dedicated customer support for peace of mind.</p>
+                    <a href="#" class="text-white font-semibold flex items-center">
+                        Learn More <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 animate-fade-in">
+                <h2 class="text-3xl md:text-4xl font-black text-gray-800 mb-4">What Our Customers Say</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">Don't just take our word for it - hear from our satisfied customers</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-gray-50 rounded-2xl p-8 animate-slide-up">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 italic mb-6">"I bought a custom gaming PC from TECHSEA COMPUTERS and couldn't be happier. The build quality is exceptional, and their customer service was outstanding throughout the process."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-techsea-blue rounded-full flex items-center justify-center text-white font-bold mr-4">
+                            MJ
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Michael Johnson</h4>
+                            <p class="text-gray-600 text-sm">Nairobi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-gray-50 rounded-2xl p-8 animate-slide-up" style="animation-delay: 0.2s;">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="text-gray-700 italic mb-6">"The laptop I purchased works perfectly for my graphic design work. TECHSEA COMPUTERS helped me choose the right specifications and the device has been reliable ever since."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-techsea-blue rounded-full flex items-center justify-center text-white font-bold mr-4">
+                            SK
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Sarah Kimani</h4>
+                            <p class="text-gray-600 text-sm">Mombasa</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-gray-50 rounded-2xl p-8 animate-slide-up" style="animation-delay: 0.4s;">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 italic mb-6">"Great prices and even better service! I got a full desktop setup with accessories, and everything was tested before delivery. Will definitely recommend to friends and family."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-techsea-blue rounded-full flex items-center justify-center text-white font-bold mr-4">
+                            DO
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">David Omondi</h4>
+                            <p class="text-gray-600 text-sm">Kisumu</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-techsea-blue text-white">
+        <div class="container mx-auto px-4 text-center">
+            <div class="max-w-3xl mx-auto animate-fade-in">
+                <h2 class="text-3xl md:text-4xl font-black mb-6">Ready to Find Your Perfect Device?</h2>
+                <p class="text-xl mb-8 opacity-90">Visit our store, contact us, or browse our online catalog to discover quality tech products</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="tel:+254757236138" class="bg-white text-techsea-blue px-8 py-4 rounded-xl font-bold hover:bg-gray-100 transition-all duration-300 transform hover:-translate-y-1 shadow-2xl flex items-center justify-center">
+                        <i class="fas fa-phone mr-3"></i> Call +254 757 236138
+                    </a>
+                    <a href="mailto:techseacomputers@gmail.com" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-xl font-bold hover:bg-white/10 transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center">
+                        <i class="fas fa-envelope mr-3"></i> Email Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <!-- Company Info -->
+                <div class="lg:col-span-2">
+                    <div class="flex items-center space-x-4 mb-6">
+                        <div class="flex flex-col leading-tight">
+                            <h1 class="text-2xl font-black text-white">TECHSEA</h1>
+                            <h2 class="text-lg font-bold text-gray-300">COMPUTERS</h2>
+                        </div>
+                        <div class="h-10 w-px bg-gray-700"></div>
+                        <p class="text-sm text-gray-400 font-medium">quality in every device</p>
+                    </div>
+                    <p class="text-gray-400 mb-6 max-w-md">Since 2020, we've been providing quality laptops, desktops, and accessories to customers across Kenya. Our commitment to testing and customer service sets us apart.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors bg-gray-800 p-3 rounded-full">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors bg-gray-800 p-3 rounded-full">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors bg-gray-800 p-3 rounded-full">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors bg-gray-800 p-3 rounded-full">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Laptops</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Desktops</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Accessories</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">About Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Contact Us</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-phone mt-1 mr-3 text-gray-400"></i>
+                            <div>
+                                <a href="tel:+254757236138" class="text-gray-400 hover:text-white transition-colors block">+254 757 236138</a>
+                                <p class="text-gray-500 text-sm">Mon-Sat, 8AM-6PM</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-3 text-gray-400"></i>
+                            <div>
+                                <a href="mailto:techseacomputers@gmail.com" class="text-gray-400 hover:text-white transition-colors block">techseacomputers@gmail.com</a>
+                                <p class="text-gray-500 text-sm">We respond within 24 hours</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-gray-400"></i>
+                            <div>
+                                <p class="text-gray-400">Nairobi, Kenya</p>
+                                <p class="text-gray-500 text-sm">Visit our showroom</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                <p>&copy; 2023 TECHSEA COMPUTERS. All rights reserved. | quality in every device</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add animation classes to elements when they come into view
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all cards and sections
+            document.querySelectorAll('.card-hover, .animate-slide-up, .animate-fade-in').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
